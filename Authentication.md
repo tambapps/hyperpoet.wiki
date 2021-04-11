@@ -1,5 +1,3 @@
-# Authentication
-
 This library provides a `Auth` interface allowing you to authenticate yourself in your requests.
 
 There are for now two implementations
