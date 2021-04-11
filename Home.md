@@ -7,8 +7,7 @@ The main goal of this library is to be able to perform http requests with as lit
 
 For that, several functionalities ware implemented such as
 
-## Automatic request body composing
-
+- **Automatic request body composing** 
 The client automatically compose the request's body (if any) given its `Content-Type`. You can also add/modify custom composers.
 
 ## Automatic response body parsing
