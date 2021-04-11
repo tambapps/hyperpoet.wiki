@@ -31,3 +31,18 @@ try {
 }
 ```
 
+### Handle the response yourself
+If you want to have direct control on how to handle the response, you can provide a closure that will handle it
+
+
+```groovy
+client = new GetpackClient(url: API_URL, contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
+def data = client.get("/posts/1") { okhttp3.Response response ->
+  if (response.isSuccessful()) {
+    return new JsonSlurper().parseText(response.body().string())
+  } else {
+    return null
+  }
+}
+
+```
