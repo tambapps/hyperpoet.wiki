@@ -5,4 +5,5 @@ You can find all the default parsers in the `Parsers` class. The client holds pa
 
 ```groovy
 client.parsers[ContentType.HTML] = { ResponseBody body -> Jsoup.parse(body.string()) }
+client.parsers[new ContentType("image/jpeg")] = myImageParser
 ```
