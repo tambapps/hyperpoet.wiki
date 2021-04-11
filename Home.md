@@ -19,7 +19,7 @@ The client automatically parse the response's data given its `Content-Type` head
 The `GetpackClient` provides functions to perform common HTTP requests (GET, PUT, POST, PATCH, DELETE) and a `request(..)` function to perform a request with a custom HTTP method. There are two ways to perform request with this client
 
 ### Retrieve the response directly
-If you don't need to worry about anything but the response's data, you can perform a request just by specifying the url path (and optionally [some additional parameters](TODO)). This kind of call will directly return the parsed response, or throw an exception if the response isn't successful (response code < 200 or >= 300).
+If you don't need to worry about anything but the response's data, you can perform a request just by specifying the url path (and optionally [some additional parameters](Additional-parameters)). This kind of call will directly return the parsed response, or throw an exception if the response isn't successful (response code < 200 or >= 300).
 ```groovy
 client = new GetpackClient(url: API_URL, contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
 try {
