@@ -1,1 +1,1 @@
-# Additional parameters
+Additional parameters allow you customize a request or override already set parameters
