@@ -29,7 +29,7 @@ You can handle parsers as seen [here](Parsers)
 
 
 ## Auth
-You can handle auth as seen [here](Auth)
+You can handle auth as seen [here](Authentication)
 
 
 ## Error response handler
