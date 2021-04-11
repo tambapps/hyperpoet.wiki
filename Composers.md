@@ -4,4 +4,6 @@ You can find all the default composers in the `Composers` class. The client hold
 
 ```groovy
 client.composers[ContentType.HTML] = String.&valueOf
+
+client.composers[new ContentType("image/jpeg")] = myCustomComposer
 ```
