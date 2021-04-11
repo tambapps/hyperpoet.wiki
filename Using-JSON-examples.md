@@ -2,7 +2,8 @@ Here is an example to configure the client to use JSON
 
 
 ```groovy
-client = new GetpackClient(url: "https://jsonplaceholder.typicode.com", contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
+client = new GetpackClient(url: "https://jsonplaceholder.typicode.com", 
+  contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
 def todo = client.get("/todos/1")
 println(todo)
 
