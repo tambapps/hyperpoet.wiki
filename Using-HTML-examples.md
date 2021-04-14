@@ -1,4 +1,4 @@
-Here is an example to configure the client to use HTML
+Here is an example to configure the client to use HTML with Jsoup
 
 ```groovy
 client = new HttpPoet(url: "https://fr.wikipedia.org",
