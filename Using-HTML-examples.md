@@ -1,0 +1,1 @@
+Here is an example to configure the client to use HTML
