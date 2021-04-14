@@ -6,14 +6,14 @@ There are for now two implementations
 - **JwtAuth(jwtToken)** : [JWT authentication](https://jwt.io/introduction)
 
 
-You can provide auth to a client, so that every request will be authenticated
+You can provide auth to a poet, so that every request will be authenticated
 
 ```groovy
-client.auth = new BasicAuth("me@gmail.com", "admin")
+poet.auth = new BasicAuth("me@gmail.com", "admin")
 ```
 
 Or you can override/set it on a request
 
 ```groovy
-client.get("/todos/1", auth: new JwtAuth(jwtToken))
+poet.get("/todos/1", auth: new JwtAuth(jwtToken))
 ```
