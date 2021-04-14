@@ -1,4 +1,4 @@
-The Getpack client is backed by an `OkHttpClient`. You can provide one from one of the GetpackClient constructors.
+The HttpPoet poet is backed by an `OkHttpClient`. You can provide one to one of the HttpPoet constructors.
 
 
 ## Base url
@@ -8,15 +8,15 @@ The base url can be an url or an empty string, but it CANNOT be null. If it is a
 ## Default headers
 You can set default headers, headers that will be used in all requests (except if overridden) like in the following example
 ```groovy
-client.headers["Content-Encoding"] = "UTF-8"
-client.removeHeader("Content-Encoding")
+poet.headers["Content-Encoding"] = "UTF-8"
+poet.removeHeader("Content-Encoding")
 ```
 
 
 ## Content Type
 You can set the content type used by default for request bodies like in the following example
 ```groovy
-client.contentType = ContentType.XML
+poet.contentType = ContentType.XML
 ```
 
 
@@ -35,7 +35,7 @@ You can handle auth as seen [here](Authentication)
 ## Error response handler
 You can customize the default error response handler, used when retrieving directly an object content. By default, it will throw a `ErrorResponseException` if the response wasn't successful
 ```groovy
-client.errorResponseHandler = { Response r -> 
+poet.errorResponseHandler = { Response r -> 
   println(r.code())
   return null
 }
@@ -45,13 +45,13 @@ client.errorResponseHandler = { Response r ->
 This library provides `onPreExecute(Request)` and `onPostExecute(Request, Response)` closure that will be called respectively just before the request is executed and just before the response is handled. By default these are null but it can be useful to set them, for example for logging purposes
 
 ```groovy
-client.onPreExecute = {
+poet.onPreExecute = {
   println "Will perform request $it"
 }
 
-client.onPostExecute = { Request request, Response response ->
+poet.onPostExecute = { Request request, Response response ->
   println "Will handle response $response"
 }
 
-client.get("/wiki/Groovy_(langage)")
+poet.get("/wiki/Groovy_(langage)")
 ```
