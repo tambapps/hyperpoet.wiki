@@ -25,6 +25,8 @@ poet = new HttpPoet(url: API_URL, contentType: ContentType.JSON, acceptContentTy
 try {
   def post = poet.get("/posts/1")
   println post
+  def newPost = poet.post("/posts", body: [title: 'a new post', author: 'me@gmail.com', body: 'This is new!'])
+  println "Created new post $newPost"
 } catch (ErrorResponseException e) {
   println "Error: ${e.message}"
   handleErrorResponse(e.response)
