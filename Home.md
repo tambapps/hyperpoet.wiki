@@ -3,7 +3,7 @@
 HyperPoet is a Groovy-friendly HTTP Client library written in Java 8. It is backed by OkHttp and was inspired from
 [httpbuilder](https://github.com/jgritman/httpbuilder) library. Note that the term 'client' will often be replaced by 'poet' in this documentation
 
-The main goal of this library is to be able to perform HTTP requests with as little code as possible.
+The main goal of this library is to be able to perform HTTP requests with as less code as possible.
 
 For that, several functionalities ware implemented such as
 
@@ -23,7 +23,7 @@ If you don't need to worry about anything but the response's data, you can perfo
 ```groovy
 poet = new HttpPoet(url: API_URL, contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
 try {
-  def post = poet.get("/posts/1")
+  def post = poet.get("/post/1")
   println post
   def newPost = poet.post("/posts", body: [title: 'a new post', author: 'me@gmail.com', body: 'This is new!'])
   println "Created new post $newPost"
@@ -39,7 +39,7 @@ If you want to have direct control on how to handle the response, you can provid
 
 ```groovy
 poet = new HttpPoet(url: API_URL, contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
-def data = poet.get("/posts/1") { okhttp3.Response response ->
+def data = poet.get("/post/1") { okhttp3.Response response ->
   if (response.isSuccessful()) {
     return new JsonSlurper().parseText(response.body().string())
   } else {
@@ -48,3 +48,12 @@ def data = poet.get("/posts/1") { okhttp3.Response response ->
 }
 
 ```
+
+Note that you can also perform requests **without specifying the path at all** 
+
+```groovy
+// HTTP method and endpoint are determined by the invoked method's name
+def post = poet.getPost(1)
+```
+
+You can learn more about that on the [PoeticInvoker section](/TODO)
