@@ -1,5 +1,7 @@
 The HttpPoet poet is backed by an `OkHttpClient`. You can provide one to one of the HttpPoet constructors.
 
+most of the fields presented here can be configured at the poet level, meaning that this configuration will be applied for all requests, or at the method call level, meaning that the configuration will only be applied at this specific method call.
+Method calls configurations override poet configuration (only for the given call).
 
 ## Base url
 The base url can be an url or an empty string, but it CANNOT be null. If it is an empty string, every request you make will have to provide a full URL, not just a path. In general, every url or endpoint referenced in requests will be appended to the base url.
@@ -10,6 +12,10 @@ You can set default headers, headers that will be used in all requests (except i
 ```groovy
 poet.headers["Content-Encoding"] = "UTF-8"
 poet.removeHeader("Content-Encoding")
+
+// override encoding for this specific call
+poet.get("/api/something", headers: ["Content-Encoding": "UTF-16"])
+
 ```
 
 
@@ -18,18 +24,6 @@ You can set the content type used by default for request bodies like in the foll
 ```groovy
 poet.contentType = ContentType.XML
 ```
-
-
-## Composers
-You can handle composers as seen [here](Composers)
-
-
-## Parsers
-You can handle parsers as seen [here](Parsers)
-
-
-## Auth
-You can handle auth as seen [here](Authentication)
 
 
 ## Error response handler
@@ -55,3 +49,10 @@ poet.onPostExecute = { Request request, Response response ->
 
 poet.get("/wiki/Groovy_(langage)")
 ```
+
+## Composers
+You can handle composers as seen [here](Composers)
+
+
+## Parsers
+You can handle parsers as seen [here](Parsers)
