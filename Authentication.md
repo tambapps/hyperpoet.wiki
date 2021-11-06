@@ -1,6 +1,6 @@
-This library provides a `Auth` interface allowing you to authenticate yourself in your requests.
+This library provides a header auth utilities.
 
-There are for now two implementations
+There are for now two kind of auth
 
 - **BasicAuth(username, password)** : [Basic authentication](https://developer.mozilla.org/fr/docs/Web/HTTP/Authentication)
 - **JwtAuth(jwtToken)** : [JWT authentication](https://jwt.io/introduction)
@@ -9,11 +9,9 @@ There are for now two implementations
 You can provide auth to a poet, so that every request will be authenticated
 
 ```groovy
-poet.auth = new BasicAuth("me@gmail.com", "admin")
-```
+// basic auth
+poet.putHeader(Headers.basicAuth("user", "password"))
+// jwt
+poet.putHeader(Headers.jwt(myToken))
 
-Or you can override/set it on a request
-
-```groovy
-poet.get("/todos/1", auth: new JwtAuth(jwtToken))
 ```
