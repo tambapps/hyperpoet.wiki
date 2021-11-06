@@ -21,16 +21,9 @@ The `HttpPoet` provides functions to perform common HTTP requests (GET, PUT, POS
 ### Retrieve the response directly
 If you don't need to worry about anything but the response's data, you can perform a request just by specifying the url path (and optionally [some additional parameters](Additional-parameters)). This kind of call will directly return the parsed response, or throw an exception if the response isn't successful (response code < 200 or >= 300).
 ```groovy
-poet = new HttpPoet(url: API_URL, contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
-try {
-  def post = poet.get("/post/1")
-  println post
-  def newPost = poet.post("/posts", body: [title: 'a new post', author: 'me@gmail.com', body: 'This is new!'])
-  println "Created new post $newPost"
-} catch (ErrorResponseException e) {
-  println "Error: ${e.message}"
-  handleErrorResponse(e.response)
-}
+poet = new HttpPoet(url: API_URL, acceptContentType: ContentType.JSON)
+def post = poet.get("/post/1")
+println post
 ```
 
 ### Handle the response yourself
@@ -46,10 +39,11 @@ def data = poet.get("/post/1") { okhttp3.Response response ->
     return null
   }
 }
-
 ```
 
-Note that you can also perform requests **without specifying the path at all** 
+### Performing HTTP requests without specifying the path
+
+You can also perform requests **without specifying the path at all** 
 
 ```groovy
 // HTTP method and endpoint are determined by the invoked method's name
@@ -57,3 +51,16 @@ def post = poet.getPost(1)
 ```
 
 You can learn more about that on the [PoeticInvoker section](/TODO)
+
+### Post data
+
+Post method call is very similar to get. You just have to additionally specify the request body 
+```groovy
+def poet = new HttpPoet(url: API_URL, contentType: ContentType.JSON, acceptContentType: ContentType.JSON)
+def newPost = [title: 'a new post', author: 'me@gmail.com', body: 'This is new!']
+try {
+  poet.post("/posts", body: newPost)
+} catch (ErrorResponseException e) {
+  println "Couldn't create new post!"
+}
+```
