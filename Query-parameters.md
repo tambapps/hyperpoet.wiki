@@ -15,6 +15,8 @@ You can specify it using the enum `MultivaluedQueryParamComposingType`
 
 ```groovy
 poet.multivaluedQueryParamComposingType = MultivaluedQueryParamComposingType.REPEAT;
+// same thing as above
+poet.queryParamComposer.multivaluedQueryParamComposingType = MultivaluedQueryParamComposingType.REPEAT;
 ```
 Here are the available values
 
