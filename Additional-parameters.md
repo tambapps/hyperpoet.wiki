@@ -9,4 +9,4 @@ Here is the list of additional parameters that you can provide when performing a
 - **acceptContentType**: the [ContentType](Content-type) accepted by this request. This will simply set the `Accept` header of the request to the given ContentType
 - **composer**: a [composer](Composers) to use when compsing the request body (override the one that would have been chosen by ContentType)
 - **parser**: a [parser](Parsers) to use when processing the response's data (override the one that would have been automatically chosen)
-- **params**: a `Map<String,String>` (name -> value) of Query parameters. You don't need to URLEncode them, the poet will do it for you
+- **params**: a `Map<String,Object>` (name -> value) of Query parameters. You don't need to URLEncode them, the poet will do it for you
