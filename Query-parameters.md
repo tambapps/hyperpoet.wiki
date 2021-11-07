@@ -9,8 +9,8 @@ As you can see,`params` is a Map with String as keys, and any kind of objects as
 
 Also note that query parameters names are automatically URL encoded. You don't need to do it yourself
 
-# Query parameter list/array (Collection in general)
-There are different ways to compose lists into quey parameters.
+# Query parameter list/array (or Java Collections)
+There are different ways to compose lists into query parameters.
 You can specify it using the enum `MultivaluedQueryParamComposingType`
 
 ```groovy
@@ -41,3 +41,8 @@ E.g.
 poet.queryParamComposer[Number] = { String.format('%.1f', it) }
 ```
 All objects of type Number (and class extending Number like Integer, Float, etc...) will be composed using this custom composer.
+
+You could also specify your own Date composer
+```groovy
+poet.queryParamComposer[LocalDateTime] = new MethodClosure(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'"), "format")
+```
