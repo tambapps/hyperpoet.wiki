@@ -66,4 +66,4 @@ def post = poet.getPost(1)
 poet.createPost(newPost)
 ```
 
-You can learn more about that on the [PoeticInvoker section](/Poetic-Invoker)
+You can learn more about that on the [PoeticInvoker section](./Poetic-Invoker)
