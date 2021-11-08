@@ -41,17 +41,6 @@ def data = poet.get("/post/1") { okhttp3.Response response ->
 }
 ```
 
-### Performing HTTP requests without specifying the path
-
-You can also perform requests **without specifying the path at all** 
-
-```groovy
-// HTTP method and endpoint are determined by the invoked method's name
-def post = poet.getPost(1)
-```
-
-You can learn more about that on the [PoeticInvoker section](/TODO)
-
 ### Post data
 
 Post method call is very similar to get. You just have to additionally specify the request body 
@@ -64,3 +53,17 @@ try {
   println "Couldn't create new post!"
 }
 ```
+
+### Performing HTTP requests without specifying the path
+
+You can also perform requests **without specifying the path at all** 
+
+```groovy
+// HTTP method and endpoint are determined by the invoked method's name
+def post = poet.getPost(1)
+
+// translated into POST /posts
+poet.createPost(newPost)
+```
+
+You can learn more about that on the [PoeticInvoker section](/Poetic-Invoker)
