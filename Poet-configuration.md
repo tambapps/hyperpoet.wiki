@@ -56,3 +56,7 @@ You can handle composers as seen [here](Composers)
 
 ## Parsers
 You can handle parsers as seen [here](Parsers)
+
+## Customize OkHttp client
+
+If you want to customize the underlying OkHttpClient, you can pass your own intance in one of the `HttpPoet`'s constructor, or you can access it with the `okHttpClient` property
