@@ -44,5 +44,5 @@ All objects of type Number (and class extending Number like Integer, Float, etc.
 
 You could also specify your own Date composer
 ```groovy
-poet.queryParamComposer[LocalDateTime] = new MethodClosure(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'"), "format")
+poet.queryParamComposer[LocalDateTime] = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'").&format
 ```
