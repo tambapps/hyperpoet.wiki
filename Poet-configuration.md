@@ -24,7 +24,11 @@ You can set the content type used by default for request bodies like in the foll
 ```groovy
 poet.contentType = ContentType.XML
 ```
+or set it for a specific call
 
+```groovy
+poet.post('/foos', contentType: ContentType.XML, body: [bar: 'bar'])
+```
 
 ## Error response handler
 You can customize the default error response handler, used when retrieving directly an object content. By default, it will throw a `ErrorResponseException` if the response wasn't successful
@@ -33,6 +37,8 @@ poet.errorResponseHandler = { Response r ->
   println(r.code())
   return null
 }
+// or for a specific call
+poet.post('/foos', errorResponseHandler: myHandler)
 ```
 
 ## On Pre/Post Execute
@@ -48,6 +54,8 @@ poet.onPostExecute = { Request request, Response response ->
 }
 
 poet.get("/wiki/Groovy_(langage)")
+
+poet.get('/bars', onPreExecute: customHandler1, onPostExecute: customHandler2)
 ```
 
 ## Composers
