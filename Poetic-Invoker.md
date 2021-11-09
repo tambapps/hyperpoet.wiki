@@ -42,6 +42,12 @@ poet.postFoo(body: [bar: 'bar'])
 poet.getFoos()
 ```
 
+#### GET /foo/{id}
+
+```groovy
+poet.getFoo(id)
+```
+
 #### PATCH /foo/{id}
 
 ```groovy
