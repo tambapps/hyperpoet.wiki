@@ -11,4 +11,7 @@ You can find all the default composers in the `Composers` class. The poet holds 
 poet.composers[ContentType.HTML] = String.&valueOf
 
 poet.composers[new ContentType("image/jpeg")] = myCustomComposer
+
+// or change composer for a specific call
+poet.post('/something', composer: customComposer, body: myBody)
 ```
