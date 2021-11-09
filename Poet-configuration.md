@@ -59,11 +59,13 @@ poet.get('/bars', onPreExecute: customHandler1, onPostExecute: customHandler2)
 ```
 
 ## Composers
-You can handle composers as seen [here](Composers)
+Composers are used to transform any kind of data into an actual request body
+You can learn more aboout composers [here](Composers).
 
 
 ## Parsers
-You can handle parsers as seen [here](Parsers)
+Parsers are used to transform the response body into data you want to manipulate
+You can learn more about parsers [here](Parsers).
 
 ## Customize OkHttp client
 
