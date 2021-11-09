@@ -18,7 +18,7 @@ it guesses the HTTP method, with the beginning of the method's name. it convert 
 
 ### Endpoint guessing
 
-The endpoint is basically what follows the method
+The endpoint is basically what follows the method, lower-cased
 
 ### Path parameter (optional)
 if an argument is provided (other than the regular [named parameters](https://github.com/tambapps/hyperpoet/wiki/Poet-configuration)), it will be part of the path. Only one path parameter is handled
