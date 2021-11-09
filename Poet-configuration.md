@@ -1,6 +1,6 @@
 The HttpPoet poet is backed by an `OkHttpClient`. You can provide one to one of the HttpPoet constructors.
 
-most of the fields presented here can be configured at the poet level, meaning that this configuration will be applied for all requests, or at the method call level, meaning that the configuration will only be applied at this specific method call.
+most of the fields presented here can be configured at the poet level, meaning that this configuration will be applied for all requests, or at the method call level as named parameters, meaning that the configuration will only be applied at this specific method call.
 Method calls configurations override poet configuration (only for the given call).
 
 ## Base url
