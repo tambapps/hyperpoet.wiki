@@ -1,6 +1,6 @@
 ## Create custom dynamic functions to perform HTTP requests
 
-The `PoeticInvoker` allows you to define a custom behaviour when invoking a method that is not declared in `HttpPoet`. You can 
+The `PoeticInvoker` allows you to define a custom behaviour when invoking a method that is not declared in `HttpPoet`. You can use it to transform specific calls into HTTP requests.
 
 
 ## OperationPoeticInvoker
@@ -25,8 +25,40 @@ if an argument is provided (other than the regular [named parameters](https://gi
 
 ### Examples
 
+#### POST /foo
+
+```groovy
+// the Operation Invoker adds an 's' if there isn't one already (usually post operations happens in the endpoint in plural)
+poet.createFoo(body: [bar: 'bar'])
+// or
+poet.createFoos(body: [bar: 'bar'])
+// or
+poet.postFoo(body: [bar: 'bar'])
+```
+
 #### GET /foos
 
 ```groovy
 poet.getFoos()
+```
+
+#### PATCH /foo/{id}
+
+```groovy
+poet.patchFoo(id, body: [bar: 'bar'])
+// or
+poet.modifyFoo(id, body: [bar: 'bar'])
+```
+
+#### PUT /foo/{id}
+
+```groovy
+poet.putFoo(id, body: [bar: 'bar'])
+```
+
+
+#### DELETE /foo/{id}
+
+```groovy
+poet.deleteFoo(id)
 ```
