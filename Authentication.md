@@ -14,7 +14,7 @@ JWT authentication consits in passing a token that will allow the server to auth
 
 ```groovy
  poet.addInterceptor(new JwtAuthInterceptor({ HttpPoet it ->
-      def auth = it.post('https://my-api.com/new/token', contentType: ContentType.JSON, body: [user: 'user', password: 'password'], print: false)
+      def auth = it.post('https://my-api.com/new/token', contentType: ContentType.JSON, body: [user: 'user', password: 'password'])
       return auth.access_token
     }))
 ```
