@@ -25,4 +25,6 @@ If you don't want to print request and/or response data, there's method argument
 client.get("/posts", printResponseBody: false)
 // doesn't print request body
 client.post("/posts", body: [title: 'foo', body: 'bar', userId: 1], printRequestBody: false)
+// or if you don't want to print anything at all, even the endpoint
+client.get("/posts", print: false)
 ```
