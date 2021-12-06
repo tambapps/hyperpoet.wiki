@@ -2,6 +2,21 @@
 
 The `PoeticInvoker` allows you to define a custom behaviour when invoking a method that is not declared in `HttpPoet`. You can use it to transform specific calls into HTTP requests.
 
+## OpenApiSpecPoeticInvoker
+This poetic invoker allows to use OpenAPI operationId as method to perform a call. It will parse a given OpenAPI spec, finds all operations and then validate your requests (telling you which parameter is missing, what type the data should be, etc...) and execute them
+
+```groovy
+poet.invoker = OpenApiSpecPoeticInvoker.fromSpec(new File("myspec.yaml"))
+```
+
+Then you can perform HTTP request by using operation ids
+
+```groovy
+poet.getTodos()
+
+def todo = poet.getTodo(1)
+```
+path parameter(s) must by provided as argument(s) of the method
 
 ## OperationPoeticInvoker
 This Poetic Invoker converts a method's name into an HTTP method and endpoint, allowing it to perform HTTP requests.
