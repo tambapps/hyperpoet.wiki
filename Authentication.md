@@ -9,7 +9,7 @@ You can provide auth to a poet, so that every request will be authenticated
 poet.putHeader(Headers.basicAuth("user", "password"))
 ```
 
-## Jwt Authentication
+## Jwt Authentication (with refresh)
 JWT authentication consits in passing a token that will allow the server to authenticate your request. The token may expire so it will need to be refreshed after some time. You can provide JWT auth to a poet, with automatic token refreshening with the `JwtAuthInterceptor`
 
 ```groovy
@@ -19,7 +19,17 @@ JWT authentication consits in passing a token that will allow the server to auth
     }))
 ```
 
-The closure passed in parameter will be called every time the token is expired.
+The closure passed in parameter will be called every time the token is expired. The `HttpPoet it` is **not** the poet you created. It is a new poet created in the `JwtAuthInterceptor` with no base URL, so that you can call your auth endpoint without having to worry about precedent auth of your current poet.
+
+You can refresh credentials with the given example
+
+```groovy
+poet.interceptor.refreshToken()
+```
+
+`HttpPoet.interceptor` returns the first interceptor you added, in this case the `JwtAuthInterceptor`. If you added more than one, you can stil access them by index with `poet.interceptors[index]`.
+
+
 
 
 Or, if you just want a JWT auth without having to worry about refreshing your token you can just provide the header
