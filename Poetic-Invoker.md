@@ -15,8 +15,22 @@ Then you can perform HTTP request by using operation ids
 poet.getTodos()
 
 def todo = poet.getTodo(1)
+
+poet.modifyTodo(1, body: [title: 'new title'])
 ```
-path parameter(s) must by provided as argument(s) of the method
+path parameter(s) must by provided as argument(s) of the method. You can still provide other [method call parameters](https://github.com/tambapps/hyperpoet/wiki/Poet-configuration) if you want.
+
+You can also list the available operations and access one with the below example:
+```groovy
+poet.getTodos()
+
+def todo = poet.getTodo(1)
+
+def operationNames = poet.invoker.listOperations()
+
+println poet.invoker.getOperation(operationNames[0])
+```
+
 
 ## OperationPoeticInvoker
 This Poetic Invoker converts a method's name into an HTTP method and endpoint, allowing it to perform HTTP requests.
