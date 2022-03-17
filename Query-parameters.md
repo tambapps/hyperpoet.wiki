@@ -9,8 +9,14 @@ As you can see,`params` is a Map with String as keys, and any kind of objects as
 
 Also note that query parameters names are automatically URL encoded. You don't need to do it yourself
 
-# Query parameter list/array (or Java Collections)
-There are different ways to compose lists into query parameters.
+You can also configure default query parameters, that will be included in all your requests
+
+```groovy
+poet.params['api_key'] = apiKey
+```
+
+# Array/Collection Query parameters
+There are different ways to compose arrays/Collections into query parameters.
 You can specify it using the enum `MultivaluedQueryParamComposingType`
 
 ```groovy
