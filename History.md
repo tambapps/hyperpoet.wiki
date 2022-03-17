@@ -6,7 +6,6 @@ poet.enableHistory() // by default, the history size limit is 10
 poet.enableHistory(865)
 ```
 The history is basically a list of `HttpExchange`. It will keep track of all the exchanges, even the ones resulting in an error (non-successful HTTP code).
-
 You can access them with the `history` property.
 
 
@@ -16,6 +15,12 @@ makeHttpCalls(poet)
 println poet.history.last()
 // can also access via reverse index
 println poet.history[-1]
+```
+
+If you don't want to record the history for a particular call (e.g. a call returning a lot of data that you don't want to save in history), you can pass the boolean paramter `skipHistory` like in the below example
+
+```groovy
+poet.get('/api/big-file', skipHistory: true)
 ```
 
 ## Http Exchange properties
