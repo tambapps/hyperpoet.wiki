@@ -54,6 +54,11 @@ try {
 }
 ```
 
+Multipart request
+```groovy
+poet.post("/upload-file", contentType: ContentType.MULTIPART_FORM, body: [file: new FormData(value: new File('some.file'), contentType: ContentType.BINARY)])
+```
+
 ### Performing HTTP requests without specifying the path
 
 You can also perform requests **without specifying the path at all** 
