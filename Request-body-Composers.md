@@ -15,3 +15,19 @@ poet.composers[new ContentType("image/jpeg")] = myCustomComposer
 // or change composer for a specific call
 poet.post('/something', composer: customComposer, body: myBody)
 ```
+
+## Multipart request body
+The `MULTIPART_FORM` allows you to perform multipart requests. When using it, you must pass a map of String -> `FormData` (part key -> part).
+
+
+The form part has the following properties
+- value -> the value that will be composed
+- contentType -> the content type of this part (will be used to know which composer to use when composing FormData's value
+- filename (optional) -> the filename of this part, defaults to the part's key
+
+### Examples
+
+```groovy
+poet.post("/upload-file", contentType: ContentType.MULTIPART_FORM, body: [file: new FormData(value: new File('some.file'), contentType: ContentType.BINARY)])
+```
+
