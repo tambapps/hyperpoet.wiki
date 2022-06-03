@@ -3,7 +3,10 @@
 The `PoeticInvoker` allows you to define a custom behaviour when invoking a method that is not declared in `HttpPoet`. You can use it to transform specific calls into HTTP requests.
 
 ## OpenApiSpecPoeticInvoker
-This poetic invoker allows to use OpenAPI operationId as method to perform a call. It will parse a given OpenAPI spec, finds all operations and then validate your requests (telling you which parameter is missing, what type the data should be, etc...) and execute them
+This poetic invoker allows to use OpenAPI operationId as method to perform a call. It will parse a given OpenAPI spec, finds all operations and then validate your requests (telling you which parameter is missing, what type the data should be, etc...) and execute them.
+
+
+Note that yo'll need to include the `com.atlassian.oai:swagger-request-validator-core` dependency yourself because hyperpoet doesn't import it by default/
 
 ```groovy
 poet.invoker = OpenApiSpecPoeticInvoker.fromSpec(new File("myspec.yaml"))
