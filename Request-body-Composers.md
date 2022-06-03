@@ -29,6 +29,7 @@ The form part has the following properties
 ### Examples
 
 ```groovy
-poet.post("/upload-file", contentType: ContentType.MULTIPART_FORM, body: [file: new FormData(value: new File('some.file'), contentType: ContentType.BINARY)])
+poet.post("/upload-file", contentType: ContentType.MULTIPART_FORM,
+    body: [file: new FormData(value: new File('some.file'), contentType: ContentType.BINARY)])
 ```
 
