@@ -1,3 +1,4 @@
+## Enable history
 You can enable a history feature allowing to keep track of requests made by your poet (this is disabled by default).
 
 ```groovy
@@ -39,3 +40,5 @@ The `HttpExchange` has the following properties
 - `rawResponseBody` the `okhttp3.ResponseBody`
 - `responseHeaders` a `Map<String, List<String>>` containing response headers
 - `successful` whether there were a response with a 2XX response code
+
+The HttpExchange responds to the [groovy truth](https://groovy-lang.org/semantics.html#the-groovy-truth). It will evaluates to `true` if the response is successful.
