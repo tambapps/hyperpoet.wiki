@@ -38,3 +38,4 @@ The `HttpExchange` has the following properties
 - `responseBody` the parsed response body
 - `rawResponseBody` the `okhttp3.ResponseBody`
 - `responseHeaders` a `Map<String, List<String>>` containing response headers
+- `successful` whether there were a response with a 2XX response code
