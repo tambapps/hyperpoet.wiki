@@ -1,3 +1,4 @@
+## Composing request bodies
 Composers allow you to convert data into a request body. It is basically a function that takes in argument an Object (the object provided through the `body` parameter) and returns one of the following objects:
 - a string
 - a byte array
