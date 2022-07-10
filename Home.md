@@ -1,7 +1,6 @@
 # HyperPoet
 
-HyperPoet is a Groovy-friendly HTTP Client library written in Java 8. It is backed by OkHttp and was inspired from
-[httpbuilder](https://github.com/jgritman/httpbuilder) library. Note that the term 'client' will often be replaced by 'poet' in this documentation.
+HyperPoet is a Groovy-friendly HTTP Client library written in Java 8. It is backed by OkHttp. Note that the term 'client' will often be replaced by 'poet' in this documentation.
 
 The main goal of this library is to be able to perform HTTP requests with as less code as possible.
 
