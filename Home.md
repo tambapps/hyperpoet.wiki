@@ -4,7 +4,7 @@ HyperPoet is a Groovy-friendly HTTP Client library written in Java 8. It is back
 
 The main goal of this library is to be able to perform HTTP requests with as less code as possible.
 
-For that, several functionalities ware implemented such as
+For that, several functionalities were implemented such as
 
 - **Automatic response body parsing** :
 The poet automatically parse the response's data given its `Content-Type` header. You can also add/modify custom parsers.
