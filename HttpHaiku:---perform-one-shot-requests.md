@@ -10,5 +10,6 @@ def todos = HttpHaiku.get("$API_URL/todos", [author: 'someone@gmail.com'])
 
 ### Post data
 ```groovy
-HttpHaiku.post("$API_URL/todos", newPost)
+HttpHaiku.post("$API_URL/todos", contentType: ContentType.JSON, body: newPost)
+
 ```
